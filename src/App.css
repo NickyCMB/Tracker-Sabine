@@ -1,0 +1,185 @@
+:root { --primary-action-color: #4b0082; --income-color: #008000; --expense-color: #FF0000; }
+html, body, #root { height: 100%; margin: 0; padding: 0; }
+body {
+  /* NEW FONT */
+  font-family: 'Englebert', sans-serif;
+  color: #333;
+  background-color: #f4f4f8;
+}
+
+/* --- MAIN LAYOUT --- */
+.app-wrapper { width: 100%; min-height: 100vh; box-sizing: border-box; display: flex; justify-content: center; align-items: flex-start; padding: 40px 20px; transition: background-color 0.3s ease; }
+.app-container { width: 100%; max-width: 900px; padding: 20px 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); position: relative; display: flex; flex-direction: column; }
+main { flex-grow: 1; display: flex; flex-direction: column; }
+.page-content { padding-top: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+
+/* --- LOGIN & LOADING & TITLES --- */
+.login-container { text-align: center; padding: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; }
+.loading-container { display: flex; align-items: center; justify-content: center; height: 100%; }
+.login-title { font-family: 'Cookie'; font-size: 3.5em; color: #1c3f0e; }
+.header-title { font-family: 'Cookie'; font-size: 3em; margin: 0; color: #15212e; }
+h3 { margin-bottom: 15px; width: 100%; }
+.balance-title { color: #555; font-size: 1.9em; font-weight: bold; padding: 3px; margin: 10px 0 25px;}
+
+/* --- HEADER & NAVIGATION --- */
+.main-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; margin-bottom: 10px; }
+.burger-menu-container { position: relative; }
+.burger-menu { cursor: pointer; display: flex; flex-direction: column; gap: 4px; padding: 5px; }
+.burger-line { width: 25px; height: 3px; background-color: #15212e; border-radius: 2px; }
+.dropdown-menu { position: absolute; top: 40px; right: 0; background-color: #b4b9f8; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); padding: 10px; z-index: 100; display: flex; flex-direction: column; border: 1px solid #9393ff; width: 220px; }
+.dropdown-menu a { padding: 12px 20px; text-decoration: none; color: #15212e; border-radius: 5px; }
+.dropdown-menu a:hover, .dropdown-menu a.active { background-color: #9595ff; }
+.menu-user-info { padding: 12px 20px; font-size: 1.05em; border-bottom: 1px solid #d1d1f5; margin-bottom: 5px; color: #010d1a}
+.signout-btn-menu { background: #aeaefd; border: none; color: #940000; padding: 12px 20px; text-align: left; cursor: pointer; font-size: 1em; font-weight: bolder; }
+.login-btn { background-color: #ff1493; color: rgb(0, 0, 0); border: none; padding: 12px 24px; font-size: 1.2em; font-weight:bold; border-radius: 5px; cursor: pointer; margin-top: 20px; }
+
+/* --- FORMS, FILTERS, & TABS --- */
+.transaction-form { display: flex; flex-direction: column; gap: 20px; margin-bottom: 40px; width: 100%; max-width: none; }
+.form-control { display: flex; flex-direction: column; gap: 7px; }
+.form-control label { font-weight: bold; }
+.form-control input, .form-control select { padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: "Englebert" ;font-size: 1em; width: 100%; box-sizing: border-box; }
+.transaction-form button { background-color: var(--primary-action-color); color: white; border: none; padding: 12px; border-radius: 5px; font-size: 1.1em; font-family: "Englebert";font-weight: bold; cursor: pointer; margin-top: 20px; }
+.form-buttons { display: flex; gap: 10px; }
+.form-buttons button { flex-grow: 1; }
+.cancel-btn { background-color: #7f8c8d; }
+.checkbox-control { flex-direction: row; align-items: center; gap: 10px; justify-content: flex-start; }
+.checkbox-control input[type="checkbox"] { width: 22px; height: 22px; }
+.tabs { display: flex; width: 100%; margin-bottom: 30px; }
+.tabs.filter-tabs { justify-content: center; }
+.tabs button { padding: 10px 15px; border: none; background-color: transparent; cursor: pointer; font-size: 1.2em; color: #15212e; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.tabs button.active { color: var(--primary-action-color); border-bottom-color: var(--primary-action-color); }
+.view-switcher { justify-content: center; margin-bottom: 25px; border-bottom: none; }
+.filter-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "month category" "type payment"; gap: 20px; margin-bottom: 25px; width: 100%; font-family: 'Englebert';}
+.custom-select-wrapper { position: relative; }
+.custom-select-wrapper select { -webkit-appearance: none; -moz-appearance: none; appearance: none; background-color: #fff; border: 1px solid #ddd; border-radius: 5px; padding: 8px 12px; font-size: 1em; width: 100%; cursor: pointer; color: #333; }
+.custom-select-wrapper::after { content: '▼'; font-size: 12px; color: #555; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+select {
+  font-family: inherit; /* This tells dropdowns to use the page's main font */
+}
+
+/* --- TRANSACTION LIST (Grid Version) --- */
+.transaction-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 2;
+  width: 100%;
+}
+.transaction-item-grid {
+  display: grid;
+  grid-template-columns: 1fr auto; /* Two columns */
+  grid-template-rows: auto 1fr;    /* Two rows */
+  grid-template-areas:
+    "person actions"
+    "details amount";
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  min-height: 60px;
+  column-gap: 15px;
+}
+.item-person {
+  grid-area: person;
+  font-family: 'Playball';
+  font-weight: bold;
+  font-size: 1.9em;
+  align-self: start; /* Position at the top of its cell */
+}
+.item-actions {
+  grid-area: actions;
+  display: flex;
+  gap: 20px; 
+  align-self: start; /* Position at the top of its cell */
+  justify-self: end; /* Position at the right of its cell */
+}
+.item-details {
+  grid-area: details;
+  display: flex;
+  font-size: 1.2em;
+  font-family: "Macondo";
+  gap: 30px;
+  align-items: flex-end; /* Align items to the bottom */
+  align-self: end; /* Position at the bottom of its cell */
+}
+.transaction-description {
+  font-size: 0.83em;
+  font-weight: bold;
+  color: #414141;
+}
+.transaction-date {
+  font-size: 0.6em;
+  color: #868686;
+  font-style: italic;
+  font-weight: 200;
+  white-space: nowrap;
+}
+.item-amount {
+  grid-area: amount;
+  font-weight: bolder;
+  font-size: 1.7em;
+  align-self: end; /* Position at the bottom of its cell */
+  justify-self: end; /* Position at the right of its cell */
+}
+.cash-icon { 
+  font-size: 1em; 
+  margin-right: 30px; /* Approx. 30px total spacing with gap */ 
+}
+
+/* These styles are still used by the actions */
+.delete-btn { background: #ff000000; color: white; border: 1px solid #00000060; font-size: 18px; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0; } 
+.edit-btn { background: rgba(255, 255, 255, 0.301); border: 1px solid #bdc3c7; color: #555; padding: 0; font-size: 15px; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;}
+/* --- PRESETS & CHECKLIST --- */
+.list-section, .input-section { width: 100%; }
+.presets-list { list-style: none; padding: 0; }
+.presets-list li { display: flex; justify-content: space-between; align-items: center; background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 10px; }
+.preset-info { display: flex; flex-direction: column; }
+.preset-description { font-weight: bold; color: #333; }
+.preset-details { font-size: 0.9em; color: #555; }
+.preset-actions { display: flex; gap: 10px; align-items: center; }
+.delete-btn-preset { background: #ff000000; color: white; border: 1px solid #00000060; font-size: 18px; width: 27px; height: 27px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0; }
+.checklist { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.checklist li { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border-left: 5px solid; transition: all 0.2s ease; }
+.checklist li.logged { opacity: 0.7; }
+.checklist li.logged .preset-description { text-decoration: line-through; }
+.checklist-action { font-weight: bold; }
+.checklist-action button { color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; }
+.variable-input-group { display: flex; align-items: center; gap: 5px; }
+.variable-input-group input { background-color: #fff; width: 80px; padding: 8px; border: 1px solid #ddd; border-radius: 5px; }
+
+/* --- DASHBOARD & MODAL --- */
+.top-balance-container { text-align: center; margin-bottom: 0; }
+.balance-large { font-size: 4em; font-weight: bolder; margin-top: 20px; margin-bottom: 30px; text-decoration-line: underline; text-underline-offset: 8px;}
+.chart-container { width: 100%; max-width: 600px; height: 350px; margin: 0 auto; }
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-content { background-color: white; padding: 25px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); text-align: center; max-width: 400px; width: 90%; }
+.modal-content h4 { margin-top: 0; }
+.modal-actions { margin-top: 20px; display: flex; gap: 10px; justify-content: center; }
+.modal-actions button { padding: 10px 20px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; }
+.btn-secondary { background-color: #bdc3c7; }
+.btn-danger { background-color: var(--expense-color); color: white; }
+
+.export-section {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.export-btn {
+  background-color: #3d2fff34;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2em;
+}
+.export-btn:hover {
+  background-color: #0011ff36;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  .app-wrapper { padding: 0; }
+  .app-container { padding: 15px; border-radius: 0; min-height: 100vh; box-shadow: none; border: none; }
+  .header-title { font-size: 1.8em; }
+}
